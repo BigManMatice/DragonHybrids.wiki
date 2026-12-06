@@ -1,112 +1,131 @@
 # Dragons, Abilities & Utilities
 
-## 1. Species Breath Attacks, Special Moves & Gene Weights
-Every dragon species in **DragonHybrids** has a unique default **Gene Dominance Weight**, a **Ranged Breath Attack** (`OmniAttackHandler`), and an inheritable **Special Ability** (`FaunaAbility`)[cite: 1, 3]:
+Complete player guide to every dragon species in **DragonHybrids**, including gene dominance weights, breath attacks, inheritable special moves, hybrid combinations, and species-specific utility perks.
 
-| Species (`bookofdragons:*`) | Gene Weight | Ranged Breath (`attack_id`) | Inheritable Special Ability |
+---
+
+## 1. Species Breath Attacks, Special Moves & Gene Weights
+
+Every dragon species has a default **Gene Dominance Weight**, a **Ranged Breath Attack**, and an inheritable **Special Ability**:
+
+| Species | Gene Weight | Ranged Breath Attack | Inheritable Special Ability |
 | :--- | :---: | :--- | :--- |
-| **Night Fury** (`nightfury`) | `1.50` | `bookofdragons:fury_bolt` (Plasma blast)[cite: 3] | `LightningStrikeAbility` (Lightning strike)[cite: 3] |
-| **Skrill** (`skrill`) | `1.38` | `bookofdragons:lightning_beam` (Lightning stream)[cite: 3] | `LightningShieldAbility` (Electric shield + spark aura)[cite: 1, 3] |
-| **Monstrous Nightmare** (`monstrousnightmare`) | `1.26` | `bookofdragons:standard_flame` (Continuous flame stream)[cite: 3] | `SelfImmolationAbility` (Fire coat + flame particles & light)[cite: 1, 3] |
-| **Whispering Death** (`whisperingdeath`) | `1.18` | `bookofdragons:whispering_fire` (Concentric fire rings)[cite: 3] | Species secondary ability (`FaunaAbility`)[cite: 3] |
-| **Hideous Zippleback** (`hideouszippleback`) | `1.10` | `bookofdragons:gas_breath` (Flammable gas cloud)[cite: 3] | `GasIgniteAbility` (Spark/gas detonation)[cite: 3] |
-| **Deadly Nadder** (`deadlynadder`) | `1.00` | `bookofdragons:precise_beam` (Magnesium flame beam)[cite: 3] | `SpikeBarrageAbility` (Tail spike volley)[cite: 1, 3] |
-| **Gronckle** (`gronckle`) | `0.92` | `bookofdragons:magmaball` (Lava/magma projectile)[cite: 3] | Species secondary ability (`FaunaAbility`)[cite: 3] |
-| **Speed Stinger** (`speedstinger`) | `0.82` | `bookofdragons:melee_only` (Melee-focused)[cite: 3] | `StingAbility` (Paralytic tail sting)[cite: 3] |
-| **Terrible Terror** (`terribleterror`) | `0.68` | `bookofdragons:terror_flame` (Focused firebolt)[cite: 3] | Species secondary ability (`FaunaAbility`)[cite: 3] |
-| **Hobgobbler** (`hobgobbler`) | `0.58` | `bookofdragons:flaming_drool` (Short-range fire)[cite: 3] | Species secondary ability (`FaunaAbility`)[cite: 3] |
+| **Night Fury** | `1.50` | Plasma Blast | Lightning Strike |
+| **Skrill** | `1.38` | Lightning Stream | Lightning Shield (electric shield & spark aura) |
+| **Monstrous Nightmare** | `1.26` | Continuous Flame Stream | Self-Immolation (fire coat, flame particles & light) |
+| **Whispering Death** | `1.18` | Concentric Fire Rings | Subterranean / Species Special |
+| **Hideous Zippleback** | `1.10` | Flammable Gas Cloud | Gas Ignition (spark & gas detonation) |
+| **Deadly Nadder** | `1.00` | Magnesium Flame Beam | Spike Barrage (tail spike volley) |
+| **Gronckle** | `0.92` | Lava / Magma Projectile | Boulder / Species Special |
+| **Speed Stinger** | `0.82` | Melee-Focused | Paralytic Tail Sting |
+| **Terrible Terror** | `0.68` | Focused Firebolt | Flame / Species Special |
+| **Hobgobbler** | `0.58` | Short-Range Fire | Flame / Species Special |
 
 ---
 
 ## 2. How Hybrids Combine Abilities
-* **Cross-Body Compatibility:** A hybrid can fire any parent's `attack_id` (such as a Night Fury body firing `standard_flame` or `magmaball`, with automatic stream fuel initialization and attack-ID lock via `OmniAttackHandlerMixin`)[cite: 1, 3].
+
+* **Independent Trait Inheritance:** When a hybrid hatches or spawns, its **Body Build**, **Ranged Breath**, and **Special Ability** are rolled independently using each parent's gene dominance weight. A hybrid can use any parent's breath attack regardless of which parent's body it inherited.
 * **Cross-Body Special Moves & Visual Sync:**
-  * **`SelfImmolationAbility`:** Ignites non-Nightmare hybrids with `NIGHTMARE_JACKET_FLAME` particles, emissive fire coat rendering, and dynamic light, automatically extinguishing in water/rain or when toggled off[cite: 1, 3].
-  * **`LightningShieldAbility`:** Syncs electric spark particles and shield state across clients on non-Skrill hybrids (`DragonBaseTickMixin`)[cite: 1, 3].
-  * **`SpikeBarrageAbility`:** Adapts tail-spike launch origin and orientation to any hybrid's rear tail tip (`SpikeBarrageAbilityMixin`)[cite: 1, 3].
+  * **Self-Immolation (Fire Coat):** Non-Nightmare hybrids that inherit Self-Immolation ignite with full flame coat visuals, ember particles, and dynamic light, extinguishing automatically in water or rain.
+  * **Lightning Shield:** Non-Skrill hybrids that inherit Lightning Shield display synced electric spark auras and active shield states for all nearby players.
+  * **Spike Barrage:** Non-Nadder hybrids that inherit Spike Barrage launch tail-spike volleys adapted to their own tail position and orientation.
+* **Inherited Species Utilities:** Hybrids also inherit the utility perks of their parent species (for example, a Night Fury + Gronckle hybrid can use both Cave Echo Sonar and Mobile Smeltery / Tunnel Bore).
 
 ---
 
-## 3. Dragon Utilities & Cave Companion Mode
+## 3. Universal Dragon Utilities
 
-### Cave Lantern & Hazard/Ore Alerts (All Dragons)
-* **Toggle Cave Lantern Mode:** Press your Cave Lantern keybind (`CaveLanternKeyHandler`) to toggle Cave Lantern Mode on your ridden or nearest tamed dragon within 24 blocks[cite: 1, 2].
-* **Dynamic Mouth Light & Close Follow:** Emits dynamic light (`LightScribe`) ahead of the dragon with subtle fire crackle audio and flame particles while keeping the dragon following closely in caves (`<= 3.5` blocks, teleporting if `> 16` blocks) and preventing cave-wall suffocation[cite: 2].
-* **Underground Scouting Alerts:** While underground in Cave Lantern Mode, your dragon scans nearby caves and alerts you in chat with audio cues when it spots:
-  * **Hostile Mobs** within 12 blocks (red warning + growl)[cite: 2]
-  * **Exposed High-Tier Ores** (Diamond, Emerald, Ancient Debris) within 8 blocks (aqua alert + chime)[cite: 2]
-  * **Nearby Lava** within 8 blocks (gold warning + hiss)[cite: 2]
+### Cave Lantern & Underground Scouting Alerts (All Dragons)
+* **How to Activate:** Press your **Cave Lantern keybind** (`K` by default) while riding a dragon or standing within 24 blocks of your nearest tamed dragon.
+* **Dynamic Light & Close Cave Follow:** Your dragon opens its jaws with its signature breath sound on activation, emits dynamic light ahead of you with subtle fire crackles, follows closely through tight tunnels (within 3.5 blocks), and avoids cave-wall suffocation.
+* **Underground Scouting Alerts:** While underground in Cave Lantern Mode, your dragon scans nearby caves and alerts you in chat with sound cues when it detects:
+  * **Hostile Mobs** within 12 blocks (red warning + growl)
+  * **Exposed High-Tier Ores** — Diamond, Emerald, Ancient Debris, or blocks on your personal `/dragonhybrids watchlist` — within 8 blocks (aqua alert + chime)
+  * **Nearby Lava** within 8 blocks (gold warning + hiss)
 
 ### Shoulder Perching (Small Dragons Only)
-* **Eligible Species:** **Terrible Terror**, **Hobgobbler**, and small dragons (`width <= 0.85`)[cite: 2].
-* **How to Perch:** Right-click a tamed small dragon with an **empty main hand** (without crouching) while it is **Following** (not sitting)[cite: 2].
-* **Two-Shoulder Limit & Dismount:** You can carry up to **2** small dragons at once (**1 on the left shoulder, 1 on the right shoulder**)[cite: 2]. Both sit on your shoulders, keep Cave Lantern dynamic light active if enabled, and dismount when you **Shift + Right-Click air** with an empty hand[cite: 2].
-
-# DragonHybrids — Species Abilities & Utilities Reference
-
-Detailed guide to how **Night Fury**, **Monstrous Nightmare**, **Gronckle**, **Deadly Nadder**, and **Hideous Zippleback** (and their hybrids) work in **DragonHybrids** (`dragonhybrids`, NeoForge 1.21.1), including activation controls, mechanics, and tuning details[cite: 1, 2, 3, 4].
+* **Eligible Dragons:** **Terrible Terror**, **Hobgobbler**, and small hybrids.
+* **How to Perch:** Set your tamed small dragon to **Following** (not sitting) and **right-click** it with an **empty main hand** (without crouching).
+* **Two-Shoulder Capacity & Dismounting:** You can carry up to **2** small dragons at once (**right shoulder first, left shoulder second**). Both stay perched while you move, keep Cave Lantern dynamic light active if enabled, and hop down when you **Shift + right-click air** with an empty hand.
 
 ---
 
-## 1. Night Fury — Cave Echo & Sonar Pulse (`NightFuryUtilityHandler`)
+## 4. Species-Specific Utility Perks & How to Use Them
 
-### How It Works
-* **Cave & Night Detection:** Scans caves and low-light areas (such as dark caves or at night) around a tamed **Night Fury** or Night Fury hybrid (`NightfuryEntity` or hybrids carrying Night Fury genetics)[cite: 1, 2, 4].
-* **Target & Drop Highlighting:** Pulses particles and applies a brief **Glowing** outline to nearby threats/hostiles (such as zombies, skeletons, creepers) and dropped items (`ItemEntity`) within scan range (e.g., 28-block radius, 10-second glow duration)[cite: 2, 4].
-* **Cave Sonar / Reverse-Blindness & Echo Pulse:** Broadcasts `NightFuryEchoPulsePayload` (`HybridNetwork`) when the echo pulse triggers so nearby players see the cave/passage sonar effect and pulse feedback without frame hitches or pauses[cite: 1, 2].
-* **Anti-Flee Behavior:** Clears active panic/flee navigation or avoid-entity goals near hostile mobs (`Enemy`) during `tickServer` so your Night Fury or Night Fury hybrid does not flee instead of scanning/standing its ground[cite: 4].
-
-### How to Activate
-* **Automatic Pulse:** Triggers periodically (for example, every ~80 ticks / ~4 seconds) when following/active in caves or low light near mobs or item drops[cite: 4].
-* **Manual Pulse:** Equip a **Rattle-Staff** in your **off-hand**, keep your **main hand empty**, hold **Shift**, and **right-click** your tamed Night Fury or Night Fury hybrid (with cooldown protection)[cite: 1, 2, 4].
-
----
-
-## 2. Monstrous Nightmare Smoking & Gronckle Cooking / Bore
-
-### Monstrous Nightmare (`NightmareUtilityHandler`)
-* **Food Smoking Queue:** Right-click a tamed **Monstrous Nightmare** (`MonstrousnightmareEntity`) or Nightmare hybrid while holding a food item to resolve a smoking recipe (or smelting fallback) and queue items (1 per click, or the full held stack when holding **Shift**), then periodically spit out cooked food with smoke/flame particles and sounds[cite: 2].
-* **Furnace / Blast Furnace / Smoker Speedup:** Periodically advances active cooking progress (`cookingProgress`) on nearby cooking block entities (`AbstractFurnaceBlockEntity`) while keeping it safely below completion so normal recipe/XP completion fires cleanly with ember particles[cite: 2].
-* **Sponge Drying:** Converts nearby wet sponges (`Blocks.WET_SPONGE`) into dry sponges (`Blocks.SPONGE`) with cloud/flame particles and extinguish sound without igniting surrounding wood[cite: 2].
-
-### Gronckle (`GronckleUtilityHandler`)
-* **Mobile Smeltery:** Feed smeltable items (ores/raw ores, blocks, or valid items) to queue smelting—each ore/raw ore can return **1–3 ingots** (and raw ore blocks **9–27 ingots**), spitting out results on a paced cycle (with confirmation prompts on tool/gear items like pickaxes)[cite: 2].
-* **3×4 Tunnel Bore:** Carves a **3-wide × 4-tall** tunnel ahead while riding or walking, skipping valuable ores and protected blocks[cite: 2].
-
-### How to Activate
-* **Gronckle Bore:** Toggle via **B** (when wired), **right-click with a pickaxe**, or **Shift + right-click with an empty main hand and Rattle-Staff in off-hand** (cycling modes)[cite: 2, 4].
-* **Gronckle Smelting:** **Right-click** with a smeltable item (or **Shift + right-click** to queue a stack)[cite: 2].
-* **Nightmare Smoking:** **Right-click** a tamed Nightmare or Nightmare hybrid while holding a food item (or **Shift + right-click** to queue the held stack)[cite: 2].
+### Night Fury — Cave Echo & Sonar Pulse
+* **How It Works:**
+  * **Connected-Cave Sonar Mapping:** Emits an echolocation pulse that sweeps through connected cave tunnels and passages, visualizing openings and branches in dark caverns with a purple/cyan sonar wave and particle markers—without revealing targets behind solid walls unless there is an open passage.
+  * **Threat & Drop Highlighting:** Highlights nearby hostile mobs and dropped items with a **10-second Glowing outline** within a 28-block cave radius.
+  * **Cave Courage:** Prevents your Night Fury or Night Fury hybrid from panicking or fleeing from nearby hostile mobs while underground.
+* **How to Activate:**
+  * **Automatic:** Triggers periodically while following you inside dark caves (never triggers while riding).
+  * **Manual:** Put a **Rattle-Staff** in your **off-hand**, keep your **main hand empty**, hold **Shift**, and **right-click** your tamed Night Fury or Night Fury hybrid.
 
 ---
 
-## 3. Deadly Nadder — Scent & Tracking Search (`DeadlynadderUtilityHandler`)
-
-### How It Works
-* **Eligible Dragons:** Any tamed `DeadlynadderEntity` or hybrid with Nadder genetics (`motherSpecies`, `fatherSpecies`, `abilitySpecies`, or `breathSpecies`) owned by the interacting player[cite: 1].
-* **Search & Tracking Modes (`TrackMode`):**
-  * **Sample Item / Block / Smelting / Mob Loot Search:** When **Shift + right-clicking** with a **Rattle-Staff in your off-hand** and an **item or block in your main hand**, searches within range for matching dropped `ItemEntity` stacks, placed blocks (`block.asItem()` or block drops), smelting sources (`RecipeType.SMELTING`), or mob loot tables[cite: 1].
-  * **Empty Main-Hand Mode Cycling:** When **Shift + right-clicking** with a **Rattle-Staff in your off-hand** and an **empty main hand**, cycles through:
-    1. **Item / Block / Loot** (defaults to Leather if no sample is selected)[cite: 1]
-    2. **Other Dragons** (closest other `DragonBase` in range)[cite: 1]
-    3. **Players** (closest other non-spectator `Player` in range)[cite: 1]
-* **Particle Scent Trail & Feedback:** Draws a `DustParticleOptions` trail (shifting from cool blue when far to bright gold as you get closer) plus `ParticleTypes.GLOW` sparkles, applies **Glowing** to matched entities, turns the Nadder toward the target, plays chime/audio cues, and shows an action-bar status message[cite: 1].
-* **Unlinking / Clearing Scent:** Wipe a scented **Scent Swab** item by holding it in your **main hand** with an **empty off-hand** and **Shift + right-clicking air**, or clear a Nadder's tracked scent/trail when configured with a blank Scent Swab interaction[cite: 1].
-
-### How to Activate
-1. Put a **Rattle-Staff** in your **off-hand**[cite: 1].
-2. Hold **Shift** and **right-click** your tamed Deadly Nadder or Nadder hybrid—either with a **target item/block in your main hand** to search for that item/source, or with an **empty main hand** to cycle between Item/Loot, Other Dragons, and Players (enforces a 20-tick cooldown)[cite: 1].
+### Monstrous Nightmare — Mobile Food Smoker, Kiln Booster & Sponge Dryer
+* **How It Works:**
+  * **Food Smoking Queue:** Cooks raw foods using smoking/smelting recipes and spits out finished cooked food on a steady cycle with flame and smoke particles.
+  * **Furnace, Smoker & Blast Furnace Speedup:** Standing near active Furnaces, Smokers, or Blast Furnaces accelerates their cooking progress automatically with ember particles.
+  * **Wet Sponge Drying:** Automatically dries nearby placed Wet Sponges into dry Sponges with steam and flame particles without igniting nearby wood.
+* **How to Activate:**
+  * **Smoke Food:** **Right-click** your tamed Monstrous Nightmare or Nightmare hybrid while holding raw food to queue **1 item**, or **Shift + right-click** to queue the **entire held stack**.
+  * **Furnace Speedup & Sponge Drying:** Automatic whenever your tamed Nightmare or Nightmare hybrid is near furnaces or wet sponges.
 
 ---
 
-## 4. Hideous Zippleback — Bonemeal Mist Cycle (`ZipplebackUtilityHandler`)
+### Gronckle — Mobile Smeltery & 3×4×3 Tunnel Bore
+* **How It Works:**
+  * **Mobile Smeltery:** Smelts ores, raw ores, raw ore blocks, stone/sand/clay, and metal gear on a paced 1.5-second cycle (up to 64 items queued at once):
+    * **Ores & Raw Ores:** Yield **1–3 ingots** per smelted ore.
+    * **Raw Ore Blocks:** Yield **9–27 ingots** per block.
+    * **Tools & Armor (Two-Click Safety):** Right-clicking with smeltable tools or armor prompts a confirmation warning first; right-clicking a second time melts the item down and returns its exact ingot value (for example, **3 ingots** for a Pickaxe or **8 ingots** for a Chestplate).
+  * **3×4×3 Tunnel Bore:** Carves a **3-wide × 4-tall × 3-deep** tunnel ahead of you while riding or walking, breaking stone, deepslate, dirt, gravel, sandstone, and nether/end stone progressively while **leaving all ores, chests, and block entities untouched**.
+* **How to Activate:**
+  * **Smelt Items:** **Right-click** your tamed Gronckle or Gronckle hybrid with a smeltable item (or **Shift + right-click** to feed the full stack).
+  * **Cycle Orders & Tunnel Bore:** Hold a **Rattle-Staff** and **Shift + right-click** your tamed Gronckle or Gronckle hybrid to cycle **Stay → Follow → Roam → Bore (3×4 Tunnel)** (or run `/dragonhybrids bore` nearby).
 
-### How It Works
-* **Bond-Scaled Radius:** Scales the mist radius between `MIN_RADIUS` (`4`) and `MAX_RADIUS` (`11`) based on resolved bond strength (`resolveBondStrength`, clamped `0.0`–`1.0`)[cite: 1].
-* **Infinite Loop With 20-Second Wait & Single Grow Step:** Once toggled ON, stays active continuously until toggled OFF (or the dragon dies/is removed/leaves the level), waiting **400 ticks (20 seconds)** between steps, running **1 bonemeal growth step** on eligible `BonemealableBlock` plants in range, and returning to the 20-second wait[cite: 1].
-* **Visual & Audio Cues:** Spawns `HAPPY_VILLAGER` and `CAMPFIRE_COSY_SMOKE` mist particles across the radius and plays dragon fireball/bone meal sounds with an action-bar readout of radius and plants grown[cite: 1].
+---
 
-### How to Activate
-1. Make sure your tamed **Hideous Zippleback** (or Zippleback hybrid) is **ordered to sit** (`isOrderedToSit()`)[cite: 1].
-2. Equip a **Rattle-Staff** in your **off-hand**[cite: 1].
-3. Keep your **main hand empty**, hold **Shift**, and **right-click** the sitting Zippleback to toggle the mist cycle ON or OFF (with a 30-tick cooldown)[cite: 1].
+### Deadly Nadder — Long-Range Scent Tracker & Scent Swabs
+* **How It Works:**
+  * **Massive Search Range:** Scans up to **512 blocks** for entities, players, dragons, and dropped items, and **256 blocks horizontally × 128 blocks vertically** for blocks and ores.
+  * **Smart Target Resolution:** Matches specific players, specific dragons or dragon species, specific vanilla or modded mob species, placed blocks, dropped items, smelting inputs, and mob loot tables.
+  * **30-Second Scent Ribbon:** Draws a 3D particle trail from both the Nadder and you toward the target—color-coded by target type (**Cyan-Blue** for items/blocks, **Emerald Green** for mobs, **Violet** for dragons, **Orange-Red** for players) and shifting to **Bright Gold** as you get close—while applying **Glowing** to matched entities.
+* **Scent Swab Item (Stacks to 64):**
+  * **Recipe:** `1 Stick + 1 Wool (any color)` → **4× Scent Swabs**.
+  * **Collect Entity Scent:** **Right-click** any player, dragon, vanilla mob, or modded mob with a Scent Swab.
+  * **Collect Block Scent:** **Right-click** any block in the world with a Scent Swab without breaking it.
+  * **Collect Item Scent:** Hold a blank Scent Swab in your **main hand** and any item in your **off-hand**, then **Shift + right-click air**.
+  * **Wipe a Swab Clean:** Hold a used Scent Swab (with an empty off-hand) and **Shift + right-click air**.
+* **How to Activate & Unlink:**
+  * **Track with a Scent Swab:** **Right-click** (or **Shift + right-click**) your tamed Deadly Nadder or Nadder hybrid while holding a scented **Scent Swab** (the swab is not consumed).
+  * **Direct Item/Block Search:** Put a **Rattle-Staff** in your **off-hand**, hold any item or block in your **main hand**, hold **Shift**, and **right-click** your Nadder.
+  * **Cycle Quick Modes:** Put a **Rattle-Staff** in your **off-hand**, keep your **main hand empty**, hold **Shift**, and **right-click** your Nadder to cycle **Item / Block / Loot → Other Dragons → Players**.
+  * **Clear / Unlink Tracked Scent:** **Shift + right-click** your Nadder while holding a **blank Scent Swab** to cancel the active trail and clear its memorized scent.
+
+---
+
+### Hideous Zippleback — Bond-Scaled Bonemeal Mist
+* **How It Works:**
+  * **Bond-Scaled Radius:** Releases a non-flammable growth mist over nearby crops, saplings, and bonemealable plants in a radius scaling from **5 blocks** up to **20 blocks** depending on your bond strength with the dragon.
+  * **Paced Growth Cycle:** Once toggled ON, runs paced growth pulses (up to 12 plants per step every 1.5 seconds during an active window, followed by an 8-second rest) until toggled OFF.
+* **How to Activate:**
+  1. Order your tamed **Hideous Zippleback** (or Zippleback hybrid) to **Sit**.
+  2. Equip a **Rattle-Staff** in your **off-hand**.
+  3. Keep your **main hand empty**, hold **Shift**, and **right-click** the sitting Zippleback to toggle the mist cycle **ON** or **OFF**.
+
+---
+
+### Whispering Death — Deep-Earth Seismic Sonar & Burrow Burst
+* **How It Works:**
+  * **Subterranean X-Ray Sonar:** Scans a **40 × 28 × 40** volume through solid stone for **12 seconds**, highlighting detected targets with 3D X-ray outlines and seismic tremor lines across three modes:
+    1. **Ore Veins:** Groups and highlights the top 8 closest/richest ore veins (color-coded by ore tier).
+    2. **Hidden Caverns & Pockets:** Detects enclosed underground caves and lava/water pockets behind stone walls.
+    3. **Dungeons, Spawners & Loot Vaults:** Locates hidden monster spawners, trial spawners, and dungeon/mineshaft/ancient city loot chests.
+  * **Riding Burrow Burst:** Launches a **4-second** high-speed tunnel-digging burst in the direction you are looking while mounted, breaking dirt, standard stone, and ores (followed by a 6-second recharge).
+* **How to Activate:**
+  * **Cycle Sonar Modes:** Put a **Rattle-Staff** in your **off-hand**, keep your **main hand empty**, hold **Shift**, and **right-click** your tamed Whispering Death or Whispering Death hybrid.
+  * **Filter Specific Ore:** Hold any ore block or raw/smelted mineral in your **main hand** while **Shift + right-clicking** with the off-hand Rattle-Staff.
+  * **Start Burrow Burst:** **Mount** your Whispering Death, hold a **Rattle-Staff** in your **off-hand**, hold **Shift**, and **right-click** while looking in the direction you want to dig.
