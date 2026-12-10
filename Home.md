@@ -1,16 +1,17 @@
 # DragonHybrids Wiki
 
-**DragonHybrids** (`dragonhybrids`, NeoForge 1.21.1) adds diploid polygenic dragon genetics, multi-generation cross-species dragon breeding, independent breath and special-move inheritance, gene dominance weights, Apex hybrid variants, Stage I–V growth scaling, and practical dragon utilities[cite: 1].
+**DragonHybrids** (`dragonhybrids`, NeoForge 1.21.1) expands *Book of Dragons* and *Dragonbond* with cross-species dragon breeding, multi-generation lineages, unique per-species gene dominance weights, independent breath and special-move inheritance, tail grafting, Apex dragons (purebred and hybrid), dragon utilities, teammate protection, and scale-forged dragon armor[cite: 1, 3, 4, 5].
 
 ## Wiki Pages
-- **[Breeding & Genetics](Breeding-and-Genetics)** — Diploid alleles (`A` / `a`), 10-block polygenic stat meters, multi-generation mutations, inbreeding depression, bloodline grades (`F` → `APEX`), gene dominance weights, recessive carriers, Stage I–V growth scaling, and the **Dragon Genetic Lens** GUI[cite: 1].
-- **[Dragons, Abilities & Utilities](Dragons-Abilities-and-Utilities)** — Complete breakdown of all 10 dragon species, their breath IDs, special abilities, hybrid inheritance, **Dragon Feeder**, and cave/utility behaviors[cite: 1].
-- **[Configuration & Commands](Configuration-and-Commands)** — Every setting in `config/dragonhybrids-common.toml`, `/dragonhybrids` admin commands, and `/teammates` protection commands.
-- **[Dragon Armor](Dragon-Armor)** — Multi-stage scale forging, optional Create recipes, species attunement, and equipped scale damage mitigation.
+- **[Breeding & Genetics](Breeding-and-Genetics)** — Cross-species pairing, multi-generation lineages (`Gen 1`, `Gen 2+`), gene dominance weights, hybrid visuals/portmanteaus, and Apex dragons[cite: 1, 3, 5].
+- **[Dragons, Abilities & Utilities](Dragons-Abilities-and-Utilities)** — Species breath IDs and special abilities, hybrid ability combos, Cave Lantern & underground alerts, shoulder perching, and species utilities[cite: 1, 3, 4, 5].
+- **[Configuration & Commands](Configuration-and-Commands)** — Every key in `dragonhybrids-common.toml`, `/dragonhybrids` commands (including `/dragonhybrids spawn_apex` and `/dragonhybrids make_apex`), `/teammates`, and `/watchlist`[cite: 1, 3, 5, 6].
+- **[Dragon Armor](Dragon-Armor)** — Multi-stage scale forging, optional *Create* recipes, species attunement, and equipped scale damage mitigation[cite: 1, 5].
 
 ---
 
 ## Quick Start
-1. **Inspect Genetics (`Dragon Genetic Lens`):** Craft a **Dragon Genetic Lens** (`2 Gold Ingots + 1 Amethyst Shard + 1 Stick`) and **right-click any dragon** (or run `/dragonhybrids inspect`) to open the **Genetic Analysis** screen, view its 6 polygenic stat blocks (`Vitality`, `Bite`, `Breath`, `Armor`, `Mobility`, `Stamina`), and check dominant vs. recessive carrier genes[cite: 1].
-2. **Same-Species & Cross-Species Breeding:** Pair two opposite-gender dragons with breeding enabled in the **Dragonbond Journal** (`J`) and their bond threshold met, set them to **Wander**, and feed their favorite foods (or stock a nearby **Dragon Feeder**) to lay a fertilized egg[cite: 1].
-3. **Hatching, Lineages & Growth (Stage I – Stage V):** Hatchlings start at **Stage I (20 HP)** and grow to **Stage V (500 HP)** through feeding, riding, combat, and bonding—while inheriting blended stats, stacked mutations, portmanteau species names (such as *Nightnadder*, *Nightmarefury*, or *Monstrousfury*), blended coat tints, and 3D secondary-parent tail grafts[cite: 1].
+1. **Cross-Species Breeding:** Pair two opposite-gender dragons of different species with breeding enabled and bond readiness met (`BreedingMixin`), then feed their favorite foods to lay a hybrid egg[cite: 1, 5].
+2. **Hatching & Lineages:** When the egg hatches (`DragonEggMixin`), the hatchling inherits blended stats, scale, coat tint, and independent rolls for **Body Build**, **Fire Breath**, and **Special Move**, incrementing its generation (`Gen 1`, `Gen 2+`)[cite: 1, 3, 5].
+3. **Visual Cues & Journals:** Hybrids display portmanteau names (such as *Nightnadder*, *Nightmarefury*, or *Hideousnadder*) in tooltips, Dragon Bonds (`J`), and the Book of Dragons while keeping un-renamed floating nameplates clean until nicknamed, and support secondary-parent tail grafting[cite: 1, 3, 5].
+4. **Scale Armor & Utilities:** Forge dragon scales into protective gear, toggle Cave Lantern mode for underground lighting and hazard/ore alerts, and manage teammates or ore watchlists via chat commands[cite: 1, 4, 5, 6].
