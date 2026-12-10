@@ -1,17 +1,29 @@
 # DragonHybrids Wiki
 
-**DragonHybrids** (`dragonhybrids`, NeoForge 1.21.1) expands *Book of Dragons* and *Dragonbond* with cross-species dragon breeding, multi-generation lineages, unique per-species gene dominance weights, independent breath and special-move inheritance, tail grafting, Apex dragons (purebred and hybrid), dragon utilities, teammate protection, and scale-forged dragon armor[cite: 1, 3, 4, 5].
-
-## Wiki Pages
-- **[Breeding & Genetics](Breeding-and-Genetics)** — Cross-species pairing, multi-generation lineages (`Gen 1`, `Gen 2+`), gene dominance weights, hybrid visuals/portmanteaus, and Apex dragons[cite: 1, 3, 5].
-- **[Dragons, Abilities & Utilities](Dragons-Abilities-and-Utilities)** — Species breath IDs and special abilities, hybrid ability combos, Cave Lantern & underground alerts, shoulder perching, and species utilities[cite: 1, 3, 4, 5].
-- **[Configuration & Commands](Configuration-and-Commands)** — Every key in `dragonhybrids-common.toml`, `/dragonhybrids` commands (including `/dragonhybrids spawn_apex` and `/dragonhybrids make_apex`), `/teammates`, and `/watchlist`[cite: 1, 3, 5, 6].
-- **[Dragon Armor](Dragon-Armor)** — Multi-stage scale forging, optional *Create* recipes, species attunement, and equipped scale damage mitigation[cite: 1, 5].
+**DragonHybrids** (`dragonhybrids`, NeoForge 1.21.1) expands *Book of Dragons* and *Dragonbond* (`net.dragonbond.*`) with cross-species breeding, multi-generation bloodlines, dragon utilities, scale-forged dragon armor, and Apex dragons[cite: 1, 2, 3, 4].
 
 ---
 
-## Quick Start
-1. **Cross-Species Breeding:** Pair two opposite-gender dragons of different species with breeding enabled and bond readiness met (`BreedingMixin`), then feed their favorite foods to lay a hybrid egg[cite: 1, 5].
-2. **Hatching & Lineages:** When the egg hatches (`DragonEggMixin`), the hatchling inherits blended stats, scale, coat tint, and independent rolls for **Body Build**, **Fire Breath**, and **Special Move**, incrementing its generation (`Gen 1`, `Gen 2+`)[cite: 1, 3, 5].
-3. **Visual Cues & Journals:** Hybrids display portmanteau names (such as *Nightnadder*, *Nightmarefury*, or *Hideousnadder*) in tooltips, Dragon Bonds (`J`), and the Book of Dragons while keeping un-renamed floating nameplates clean until nicknamed, and support secondary-parent tail grafting[cite: 1, 3, 5].
-4. **Scale Armor & Utilities:** Forge dragon scales into protective gear, toggle Cave Lantern mode for underground lighting and hazard/ore alerts, and manage teammates or ore watchlists via chat commands[cite: 1, 4, 5, 6].
+## Player Quick Start
+
+* **Cross-Breed Dragons:** Open the Dragonbond Journal (`J`) on two opposite-gender dragons (`♂` + `♀`) that meet the bond requirement[cite: 1, 2]. Turn breeding on, set both to **Wander**, and feed each its favorite food to lay an egg[cite: 1, 2].
+* **Hatch Hybrids:** Hatched babies can blend traits from both parents[cite: 1, 2]. Expect shared body build, breath attacks, special moves, blended coat colors, tail traits, and hybrid names like *Nightnadder* or *Nightmarefury*[cite: 1, 2].
+* **Inspect Genetics:** Craft a **Dragon Genetic Lens** (`2 Gold Ingots + 1 Amethyst Shard + 1 Stick`)[cite: 1]. Right-click any dragon to check stats, alleles, bloodline grade, growth stage, and traits[cite: 1].
+* **Everyday Utilities:** Use dragons outside combat for Gronckle boring and smelting, Nadder scent tracking (`Scent Swab`), Nightmare furnace/fire help, Night Fury sonar, or Zippleback crop misting[cite: 1, 4].
+* **Cave Light & Perching:** Toggle Cave Lantern mode for light and cave alerts[cite: 1]. Small dragons can perch on your shoulders while following[cite: 1].
+* **Dragon Armor:** Craft dragon scale armor pieces using `bookofdragons:fireproof_scalemail` and dragon scales[cite: 1]. Right-click a tamed dragon to equip, and retrieve pieces if it dies[cite: 1].
+* **Apex Dragons:** Rare Apex Dragons appear in the wild or hatch from eggs[cite: 1, 3]. They bring bigger size, stronger stats and elemental attacks, ally buffs, and wild-dragon dominance when ridden[cite: 1].
+* **Team & Ore Commands:** Use `/teammates` so your tamed dragons do not attack trusted players[cite: 1]. Use `/watchlist` to pick which ores trigger underground alerts[cite: 1].
+
+---
+
+## Wiki Pages
+
+* **[Breeding & Crossbreeding](Breeding-and-Crossbreeding)** — Pairing opposite-gender dragons, laying and hatching eggs, multi-generation lineages (`Gen 1`, `Gen 2+`), gene weights, and hybrid visuals[cite: 1, 2].
+* **[Genetics, Stats & Inspector](Genetics-and-Stats)** — Diploid alleles, polygenic stat blocks, mutations, inbreeding, bloodline grades, Stage I–V growth, and the **Dragon Genetic Lens**[cite: 1].
+* **[Apex Dragons](Apex-Dragons)** — Wild and bred Apex dragons, Titan scale and stat boosts, Elemental Overcharge, Alpha Pack Rally, and Wild Dragon Dominance[cite: 1, 3].
+* **[Dragons, Abilities & Utilities](Dragons-Abilities-and-Utilities)** — Species breath attacks, special abilities, Cave Lantern mode, shoulder perching, and per-species utilities[cite: 1, 4].
+* **[Cave Companions & Watchlist](Cave-Companions-and-Watchlist)** — Underground lighting, alerts, shoulder perching, and `/watchlist` commands[cite: 1].
+* **[Dragon Armor](Dragon-Armor)** — Forging dragon scale armor, species attunement, equipping/unequipping, and damage protection[cite: 1].
+* **[Teammates & Multiplayer](Teammates-and-Multiplayer)** — Friendly-fire protection via `/teammates` and multiplayer/modpack notes[cite: 1].
+* **[Configuration & Commands](Configuration-and-Commands)** — Full `dragonhybrids-common.toml` reference and `/dragonhybrids` admin/debug commands[cite: 1, 2, 3].
